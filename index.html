@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shrama PU Science College - Promo Scripts</title>
+    <!-- Font: DM Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --primary-light: #3b82f6;
+            --bg-color: #f3f4f6;
+            --card-bg: #ffffff;
+            --text-main: #1f2937;
+            --text-muted: #4b5563;
+            --border-color: #e5e7eb;
+            --kannada-font: 'Noto Sans Kannada', 'Tunga', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            color: var(--primary);
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: var(--card-bg);
+            border: 2px solid var(--border-color);
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .tab-btn:hover {
+            border-color: var(--primary-light);
+            color: var(--primary-light);
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(30, 58, 138, 0.2);
+        }
+
+        /* Content Area */
+        .script-container {
+            display: none;
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .script-container.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        @media (min-width: 1024px) {
+            .script-container.active {
+                flex-direction: row;
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Image/Storyboard Section */
+        .storyboard-section {
+            flex: 1.2;
+            background: #e2e8f0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-right: 1px solid var(--border-color);
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+            border-radius: 12px 0 0 12px;
+        }
+
+        .iframe-container {
+            width: 100%;
+            height: 75vh;
+            min-height: 600px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .storyboard-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Text Section */
+        .script-text {
+            flex: 1;
+            padding: 40px;
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        /* Typography */
+        .script-text h2 {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        .script-text h3 {
+            color: var(--text-main);
+            font-size: 1.2rem;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            background: #f8fafc;
+            padding: 8px 12px;
+            border-left: 4px solid var(--primary-light);
+            border-radius: 0 4px 4px 0;
+        }
+
+        .script-text p {
+            margin-bottom: 15px;
+        }
+
+        .script-text strong {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .dialogue {
+            font-family: var(--kannada-font);
+            background: #eff6ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 3px solid var(--primary-light);
+        }
+
+        .screen-text {
+            font-family: 'DM Sans', sans-serif;
+            background: #fefce8;
+            border: 1px solid #fde047;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            white-space: pre-wrap;
+            font-size: 0.95rem;
+        }
+        
+        .meta-info {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            background: #f1f5f9;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+
+        /* Scrollbar styling */
+        .script-text::-webkit-scrollbar { width: 8px; }
+        .script-text::-webkit-scrollbar-track { background: #f1f1f1; }
+        .script-text::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .script-text::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Shrama PU Science College</h1>
+        <p>Promotional Reel Scripts & Storyboards</p>
+    </header>
+
+    <div class="tabs">
+        <button class="tab-btn active" onclick="openScript(0)">Script 1: Your Talent</button>
+        <button class="tab-btn" onclick="openScript(1)">Script 2: Free Registration</button>
+        <button class="tab-btn" onclick="openScript(2)">Script 3: ₹59,000 Prize Pool</button>
+    </div>
+
+    <!-- SCRIPT 1 -->
+    <div class="script-container active" id="script1">
+        <div class="storyboard-section">
+            <div class="iframe-container">
+                <!-- Embedded Google Drive Link for Script 1 -->
+                <iframe class="storyboard-iframe" src="https://drive.google.com/file/d/19LrKnL53IbZN25j6kwHbXM1c3RItkO6p/preview" allow="autoplay"></iframe>
+            </div>
+        </div>
+        <div class="script-text">
+            <h2>🎬 Promotional Reel - Concept: Your Talent Deserves a Reward!</h2>
+            <div class="meta-info">
+                <span><strong>Duration:</strong> 50 Seconds</span>
+                <span><strong>Style:</strong> Fast-paced, cinematic, energetic, student-led</span>
+                <span><strong>Language:</strong> Kannada + English</span>
+            </div>
+            
+            <h3>SCENE 1 – THE HOOK (0–6 sec)</h3>
+            <p><strong>Visual:</strong> One student walks towards the camera. Other students in the background.</p>
+            <div class="dialogue">"SSLC students! ನಿಮ್ಮ ಪ್ರತಿಭೆಗೆ ಬರಲಿದೆ ಒಂದು ಅದ್ಭುತ ಅವಕಾಶ!"</div>
+            <div class="screen-text"><strong>On-screen text:</strong> YOUR TALENT. YOUR OPPORTUNITY!</div>
+
+            <h3>SCENE 2 – INTRODUCING THE TEST (6–14 sec)</h3>
+            <p><strong>Visual:</strong> Two students standing in front of the college building.</p>
+            <div class="dialogue">"Shrama PU Science College ವತಿಯಿಂದ ಆಯೋಜಿಸಲಾಗಿದೆ..."<br>"PRATIBHA PARIKSHE – 2027! ಒಂದು ಉಚಿತ Talent Examination!"</div>
+            <div class="screen-text"><strong>On-screen text:</strong> FREE TALENT EXAMINATION 2027</div>
+
+            <h3>SCENE 3 – WHAT'S IN THE TEST? (14–23 sec)</h3>
+            <p><strong>Visual:</strong> Quick cuts of students studying, writing, discussing and holding books.</p>
+            <div class="dialogue">"Science, Mathematics ಮತ್ತು English ವಿಷಯಗಳಲ್ಲಿ ನಿಮ್ಮ ಜ್ಞಾನ ಪರೀಕ್ಷಿಸಿಕೊಳ್ಳಿ!"<br>"English ಮತ್ತು Kannada ಎರಡೂ ಮಾಧ್ಯಮಗಳಲ್ಲಿ ಪರೀಕ್ಷೆ ಬರೆಯಬಹುದು!"</div>
+            <div class="screen-text"><strong>On-screen text:</strong> 
+- Science
+- Mathematics
+- English
+- Maximum Marks: 60
+- MCQ Pattern</div>
+
+            <h3>SCENE 4 – THE BIG PRIZE REVEAL (23–35 sec)</h3>
+            <p><strong>Visual:</strong> Each student announces a prize. Use energetic transitions and prize graphics.</p>
+            <div class="dialogue">"ಮೊದಲ ಬಹುಮಾನ – ₹20,000!"<br>"ಎರಡನೇ ಬಹುಮಾನ – ₹15,000!"<br>"ಮೂರನೇ ಬಹುಮಾನ – ₹10,000!"<br>"4ರಿಂದ 10ನೇ ಸ್ಥಾನ ಪಡೆಯುವ ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ತಲಾ ₹2,000!"</div>
+            <div class="screen-text"><strong>On-screen text:</strong> 
+🏆 ₹20,000 – 1ST PRIZE
+🥈 ₹15,000 – 2ND PRIZE
+🥉 ₹10,000 – 3RD PRIZE
+🎁 ₹2,000 EACH – 4TH TO 10TH</div>
+
+            <h3>SCENE 5 – DATE & VENUE (35–43 sec)</h3>
+            <p><strong>Visual:</strong> Student standing near the college entrance.</p>
+            <div class="dialogue">"ದಿನಾಂಕ – ಡಿಸೆಂಬರ್ 20, ಭಾನುವಾರ!"<br>"ಸಮಯ – ಬೆಳಗ್ಗೆ 11 ಗಂಟೆ. ಪರೀಕ್ಷೆ ನಮ್ಮ ಕಾಲೇಜು ಆವರಣದಲ್ಲಿ!"</div>
+            <div class="screen-text"><strong>On-screen text:</strong> 
+📅 20 DECEMBER 2026 | SUNDAY
+⏰ 11:00 AM
+📍 SHRAMA PU SCIENCE COLLEGE, BAGALKOTE</div>
+
+            <h3>SCENE 6 – POWERFUL CTA (43–50 sec)</h3>
+            <p><strong>Visual:</strong> All students together, walking towards camera or standing in front of college.</p>
+            <div class="dialogue">"ಪರೀಕ್ಷೆ ಉಚಿತ! ಅವಕಾಶ ಅದ್ಭುತ! ಹಾಗಾದರೆ ಇನ್ನೇಕೆ ತಡ? ಇಂದೇ ನೋಂದಾಯಿಸಿಕೊಳ್ಳಿ!"<br><em>(Final student)</em> "See you at Shrama PU Science College!"</div>
+            <div class="screen-text"><strong>END SCREEN:</strong>
+SHRAMA PU SCIENCE COLLEGE
+VIDYAGIRI, BAGALKOTE
+
+📞 98457 77629 | 94485 35179 | 95386 81665
+
+ADMISSIONS OPEN – 2027</div>
+        </div>
+    </div>
+
+    <!-- SCRIPT 2 -->
+    <div class="script-container" id="script2">
+        <div class="storyboard-section">
+            <div class="iframe-container">
+                <!-- Embedded Google Drive Link for Script 2 -->
+                <iframe class="storyboard-iframe" src="https://drive.google.com/file/d/1DvIJkRIs3mPTZ-FFaL3gKIdMwX4jiL0-/preview" allow="autoplay"></iframe>
+            </div>
+        </div>
+        <div class="script-text">
+            <h2>FREE TALENT EXAM – 2027</h2>
+            <div class="meta-info">
+                <span><strong>Duration:</strong> 50 Seconds</span>
+                <span><strong>Style:</strong> Energetic, Student Led, Real</span>
+                <span><strong>Language:</strong> Kannada + English</span>
+            </div>
+            <p><strong>Concept:</strong> Free registration. Huge prize money. One big opportunity!</p>
+
+            <h3>SCENE 1 – THE BIG HOOK (0–6 sec)</h3>
+            <p><strong>Visual:</strong> Student rushes towards the camera, pointing at the screen. Quick zoom-in.</p>
+            <div class="dialogue">"FREE REGISTRATION! AND WIN UP TO ₹20,000 CASH PRIZE! ಹೌದು, ನೀವು ಕೇಳಿದ್ದು ನಿಜ!"</div>
+            <div class="screen-text"><strong>On-screen text:</strong> FREE REGISTRATION 🔥 WIN ₹20,000!</div>
+
+            <h3>SCENE 2 – MAKE THEM CURIOUS (6–13 sec)</h3>
+            <p><strong>Visual:</strong> Three students enter the frame one by one.</p>
+            <div class="dialogue">"SSLC ಮುಗಿಸುತ್ತಿರುವ ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ಇದೊಂದು ಸುವರ್ಣ ಅವಕಾಶ!"<br>"Shrama PU Science College ಆಯೋಜಿಸುತ್ತಿದೆ PRATIBHA PARIKSHE 2027!"</div>
+            <div class="screen-text"><strong>On-screen text:</strong> PRATIBHA PARIKSHE – 2027</div>
+
+            <h3>SCENE 3 – THE PRIZE MONEY (13–25 sec)</h3>
+            <p><strong>Visual:</strong> Each student announces a prize. Add dramatic cash graphics and sound effects.</p>
+            <div class="dialogue">"First Prize – ₹20,000!"<br>"Second Prize – ₹15,000!"<br>"Third Prize – ₹10,000!"<br>"ಮತ್ತು 4ರಿಂದ 10ನೇ ಸ್ಥಾನ ಪಡೆಯುವವರಿಗೆ ತಲಾ ₹2,000!"</div>
+            <div class="screen-text"><strong>On-screen text:</strong> 
+🏆 ₹20,000 – FIRST
+🥈 ₹15,000 – SECOND
+🥉 ₹10,000 – THIRD
+🎁 ₹2,000 EACH – 4TH TO 10TH</div>
+
+            <h3>SCENE 4 – WHAT IS THE TEST? (25–34 sec)</h3>
+            <p><strong>Visual:</strong> Students writing exams, studying and showing books.</p>
+            <div class="dialogue">"Science, Mathematics ಮತ್ತು English ವಿಷಯಗಳ Multiple Choice Questions!"<br>"English ಮತ್ತು Kannada ಎರಡೂ ಮಾಧ್ಯಮಗಳಲ್ಲಿ ಪರೀಕ್ಷೆ ಬರೆಯಬಹುದು!"</div>
+            <div class="screen-text"><strong>On-screen text:</strong> 60 MARKS | MCQ EXAM
+ENGLISH & KANNADA MEDIUM</div>
+
+            <h3>SCENE 5 – DATE AND VENUE (34–42 sec)</h3>
+            <p><strong>Visual:</strong> Student points towards the college building.</p>
+            <div class="dialogue">"ಡಿಸೆಂಬರ್ 20, ಭಾನುವಾರ, ಬೆಳಗ್ಗೆ 11 ಗಂಟೆಗೆ!"<br>"ನಮ್ಮ Shrama PU Science College ಆವರಣದಲ್ಲಿ!"</div>
+            <div class="screen-text"><strong>On-screen text:</strong> 
+📅 20 DECEMBER 2026
+⏰ 11:00 AM
+📍 VIDYAGIRI, BAGALKOTE</div>
+
+            <h3>SCENE 6 – STRONG CALL TO ACTION (42–50 sec)</h3>
+            <p><strong>Visual:</strong> All students together, energetic delivery, camera slowly moves closer.</p>
+            <div class="dialogue">"ನೋಂದಣಿ ಸಂಪೂರ್ಣ ಉಚಿತ! ಬಹುಮಾನ ಗೆಲ್ಲುವ ಅವಕಾಶ ನಿಮ್ಮದು! ಇಂದೇ ನೋಂದಾಯಿಸಿಕೊಳ್ಳಿ!"<br><em>(Final punch)</em> "Don't miss this opportunity. See you on December 20th!"</div>
+            <div class="screen-text"><strong>END CARD:</strong>
+SHRAMA PU SCIENCE COLLEGE
+FREE REGISTRATION – PRATIBHA PARIKSHE 2027
+
+📞 98457 77629
+📞 94485 35179
+📞 95386 81665</div>
+        </div>
+    </div>
+
+    <!-- SCRIPT 3 -->
+    <div class="script-container" id="script3">
+        <div class="storyboard-section">
+            <div class="iframe-container">
+                <!-- Embedded Google Drive Link for Script 3 -->
+                <iframe class="storyboard-iframe" src="https://drive.google.com/file/d/19ZZtwfdhRV9WPRjRV2uEbSRjE2w-_6YJ/preview" allow="autoplay"></iframe>
+            </div>
+        </div>
+        <div class="script-text">
+            <h2>PRATIBHA PARIKSHE 2027</h2>
+            <div class="meta-info">
+                <span><strong>Duration:</strong> 50 Seconds</span>
+                <span><strong>Style:</strong> Energetic, Student Led, Real</span>
+                <span><strong>Language:</strong> Kannada + English</span>
+            </div>
+            <p><strong>Concept:</strong> ₹59,000 Prize Pool – Your Chance to Win!</p>
+
+            <h3>SCENE 1 – THE BIGGEST HOOK (0–5 SEC)</h3>
+            <p><strong>Visual:</strong> Student suddenly enters the frame. Dramatic zoom-in. Huge ₹59,000 animation.</p>
+            <div class="dialogue">"₹59,000! ಹೌದು, ಒಟ್ಟು ₹59,000 ಬಹುಮಾನ ಗೆಲ್ಲುವ ಅವಕಾಶ ನಿಮಗಾಗಿ ಕಾಯುತ್ತಿದೆ!"</div>
+            <div class="screen-text"><strong>On-screen text:</strong> 🔥 TOTAL PRIZE MONEY # ₹59,000!</div>
+
+            <h3>SCENE 2 – FREE REGISTRATION (5–10 SEC)</h3>
+            <p><strong>Visual:</strong> Another student jumps into the frame, pointing towards FREE text.</p>
+            <div class="dialogue">"ಅದೂ ಕೂಡ ಯಾವುದೇ ನೋಂದಣಿ ಶುಲ್ಕವಿಲ್ಲ! REGISTRATION ಸಂಪೂರ್ಣ ಉಚಿತ!"</div>
+            <div class="screen-text"><strong>On-screen text:</strong> FREE REGISTRATION! NO ENTRY FEE!</div>
+
+            <h3>SCENE 3 – PRIZE MONEY BREAKDOWN (10–25 SEC)</h3>
+            <p><strong>Visual:</strong> Four students, each announcing one prize. Use separate camera angles and animated prize counters.</p>
+            <div class="dialogue">"ಮೊದಲ ಬಹುಮಾನ ಬರೋಬ್ಬರಿ ₹20,000!"<br>"ಎರಡನೇ ಬಹುಮಾನ ₹15,000!"<br>"ಮೂರನೇ ಬಹುಮಾನ ₹10,000!"<br>"4ರಿಂದ 10ನೇ ಸ್ಥಾನ ಪಡೆಯುವ ಏಳು ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ತಲಾ ₹2,000!"</div>
+            <div class="screen-text"><strong>On-screen graphics:</strong> 
+🥇 FIRST PRIZE – ₹20,000
+🥈 SECOND PRIZE – ₹15,000
+🥉 THIRD PRIZE – ₹10,000
+🏅 4TH–10TH – ₹2,000 EACH</div>
+
+            <h3>SCENE 4 – WHAT IS THE OPPORTUNITY? (25–34 SEC)</h3>
+            <p><strong>Visual:</strong> Students studying, writing MCQs and walking through campus.</p>
+            <div class="dialogue">"SSLC ವಿದ್ಯಾರ್ಥಿಗಳಿಗಾಗಿ Shrama PU Science College ಆಯೋಜಿಸುತ್ತಿದೆ Pratibha Parikshe 2027!"<br>"Science, Mathematics ಮತ್ತು English ವಿಷಯಗಳ 60 ಅಂಕಗಳ MCQ ಪರೀಕ್ಷೆ!"</div>
+            <div class="screen-text"><strong>On-screen text:</strong> SCIENCE | MATHEMATICS | ENGLISH
+60 MARKS | MCQ
+KANNADA & ENGLISH MEDIUM</div>
+
+            <h3>SCENE 5 – DATE & VENUE (34–42 SEC)</h3>
+            <p><strong>Visual:</strong> Student standing in front of the college entrance.</p>
+            <div class="dialogue">"ಡಿಸೆಂಬರ್ 20, ಭಾನುವಾರ, ಬೆಳಗ್ಗೆ 11 ಗಂಟೆಗೆ!"<br>"ಪರೀಕ್ಷೆ ನಮ್ಮ Shrama PU Science College ಆವರಣದಲ್ಲಿ!"</div>
+            <div class="screen-text"><strong>On-screen text:</strong> 20 DECEMBER 2026 | SUNDAY
+11:00 AM
+VIDYAGIRI, BAGALKOTE</div>
+
+            <h3>SCENE 6 – FINAL CTA (42–50 SEC)</h3>
+            <p><strong>Visual:</strong> All students walk towards the camera together.</p>
+            <div class="dialogue">"₹59,000 ಬಹುಮಾನ ಮೊತ್ತ!"<br>"ಉಚಿತ ನೋಂದಣಿ!"<br><em>(All together)</em> "ಹಾಗಾದರೆ ಇನ್ನೇಕೆ ತಡ? ಇಂದೇ ನೋಂದಾಯಿಸಿಕೊಳ್ಳಿ! ನಿಮ್ಮ ಪ್ರತಿಭೆ ತೋರಿಸಿ, ಬಹುಮಾನ ಗೆಲ್ಲಿ!"</div>
+            <div class="screen-text"><strong>END CARD:</strong>
+SHRAMA PU SCIENCE COLLEGE
+PRATIBHA PARIKSHE – 2027
+
+FREE REGISTRATION – REGISTER NOW!
+
+📞 98457 77629
+📞 94485 35179
+📞 95386 81665</div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function openScript(index) {
+        // Hide all script containers
+        const containers = document.querySelectorAll('.script-container');
+        containers.forEach(container => {
+            container.classList.remove('active');
+        });
+
+        // Remove active class from all buttons
+        const buttons = document.querySelectorAll('.tab-btn');
+        buttons.forEach(button => {
+            button.classList.remove('active');
+        });
+
+        // Show the selected script and activate the button
+        document.getElementById('script' + (index + 1)).classList.add('active');
+        buttons[index].classList.add('active');
+        
+        // Scroll to top of text area on mobile
+        if(window.innerWidth < 1024) {
+            document.getElementById('script' + (index + 1)).scrollIntoView({ behavior: 'smooth' });
+        }
+    }
+</script>
+
+</body>
+</html>
